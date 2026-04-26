@@ -10,6 +10,7 @@ export type ScoresStackParamList = {
 
 export type StandingsStackParamList = {
   Standings: undefined;
+  BacktestAnalysis: undefined;
 } & SharedDetailParams;
 
 export type TeamsStackParamList = {

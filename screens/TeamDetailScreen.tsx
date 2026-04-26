@@ -9,6 +9,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius } from "@/constants/theme";
 import { getTeamById, getPlayersByTeam, games } from "@/utils/nbaData";
+import PlayoffStrategyCard from "@/components/PlayoffStrategyCard";
 import type { ScoresStackParamList } from "@/navigation/types";
 
 type TeamDetailScreenProps = {
@@ -16,7 +17,7 @@ type TeamDetailScreenProps = {
   navigation: NativeStackNavigationProp<ScoresStackParamList, "TeamDetail">;
 };
 
-type TabType = "roster" | "schedule" | "stats";
+type TabType = "roster" | "schedule" | "stats" | "strategy";
 
 export default function TeamDetailScreen({ route, navigation }: TeamDetailScreenProps) {
   const { theme } = useTheme();
@@ -85,7 +86,7 @@ export default function TeamDetailScreen({ route, navigation }: TeamDetailScreen
 
   const renderTabs = () => (
     <View style={[styles.tabsContainer, { backgroundColor: theme.backgroundDefault }]}>
-      {(["roster", "schedule", "stats"] as TabType[]).map((tab) => (
+      {(["roster", "schedule", "stats", "strategy"] as TabType[]).map((tab) => (
         <Pressable
           key={tab}
           onPress={() => setActiveTab(tab)}
@@ -286,6 +287,7 @@ export default function TeamDetailScreen({ route, navigation }: TeamDetailScreen
       {activeTab === "roster" && renderRoster()}
       {activeTab === "schedule" && renderSchedule()}
       {activeTab === "stats" && renderStats()}
+      {activeTab === "strategy" && <PlayoffStrategyCard teamId={teamId} />}
     </ScreenScrollView>
   );
 }
